@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Paper Garden - Origami Flower Shop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+<base target="_blank">
+</head>
+<body>
+<nav class="navbar">
+    <h2 class="logo">The Paper Garden</h2>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">about</a></li>
+        <li><a href="tutorials.html">tutorials</a></li>
+        <li><a href="purchase .html">purchase</a></li>
+        <li><a href="customize.html">customize</a></li>
+        <li><a href="#contact">contact</a></li>
+        <li class="nav-item">
+            <a class="nav-link" href="cart.html" id="cart-btn">
+                🛒 Cart (<span id="cart-count">0</span>)
+            </a>
+        </li>
+    </ul>
+</nav>
+
+<section class="customize" id="customize">
+    <h2>Customize Your Own Bouquet 💐</h2>
+
+    <form id="customize-form">
+        <!-- Name Input -->
+        <label for="cust-name">Your Name:</label>
+        <input type="text" id="cust-name" placeholder="your name" required>
+
+        <!-- Flower Selection -->
+        <p>Choose Your Flowers:</p>
+        <div class="checkbox-group">
+            <label class="checkbox-label">
+                <input type="checkbox" value="roses" name="flowers"> 🌹 Roses
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" value="lily" name="flowers"> 🌸 Lily
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" value="daisy" name="flowers"> 🌼 Daisy
+            </label>
+        </div>
+
+        <!-- Theme Selection -->
+        <p>Choose Your Themes 🫶</p>
+        <select id="theme-select" required>
+            <option value="">Select a theme</option>
+            <option>Blush, Cream, and Sage Green</option>
+            <option>Moody Burgundy, Plum, and Mauve</option>
+            <option>Lavender, Mauve, and Dusty Blue</option>
+            <option>Bright & Playful Pastel Rainbow</option>
+        </select>
+
+        <!-- Size Selection -->
+        <p>Choose Size of Bouquet 💐</p>
+        <select id="size-select" required>
+            <option value="">Select a size</option>
+            <option value="500">Small - RS 500</option>
+            <option value="1000">Medium - RS 1000</option>
+            <option value="1500">Large - RS 1500</option>
+        </select>
+
+        <!-- Special Requests -->
+        <p>Any Special Requests</p>
+        <textarea id="special-requests" placeholder="Any special instructions..."></textarea>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-buy" style="width: 100%; margin-top: 15px;">Complete & Place Order 🌸</button>
+    </form>
+</section>
+
+<footer id="contact">
+    <h3>The Paper Garden💐</h3>
+    <p>📧thepapergarden@gmail.com</p>
+    <p>🤙🏼+92300 000000</p>
+    <p>📍Karchi, Pakistan</p>
+    <p>© 2026 The Paper Garden. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+    // Handle customize form submission - add to cart
+    document.getElementById('customize-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('cust-name').value;
+        const flowers = Array.from(document.querySelectorAll('input[name="flowers"]:checked')).map(cb => cb.value).join(', ');
+        const theme = document.getElementById('theme-select').value;
+        const size = document.getElementById('size-select').value;
+        const sizeText = document.getElementById('size-select').options[document.getElementById('size-select').selectedIndex].text;
+        const requests = document.getElementById('special-requests').value;
+
+        const itemName = `Custom Bouquet (${flowers}) - ${theme} - ${sizeText}`;
+
+        let cart = JSON.parse(localStorage.getItem('userCart')) || [];
+        cart.push({ 
+            name: itemName, 
+            price: size,
+            type: 'custom',
+            details: { name, flowers, theme, sizeText, requests }
+        });
+        localStorage.setItem('userCart', JSON.stringify(cart));
+
+        updateCartCount();
+        alert('Custom bouquet added to cart! 🌸');
+        window.location.href = 'cart.html';
+    });
+</script>
+</body>
+</html>

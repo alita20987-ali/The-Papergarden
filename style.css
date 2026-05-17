@@ -1,0 +1,438 @@
+/*--- Google Font import - sundar font ke liye ---*/
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+/*---Sari website ki basic styling ---*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fff5f7;
+    color: #191717;
+}
+/*---  NAVBAR --- */
+.navbar {
+    background-color: #ff85a1;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color:white;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: white !important;
+    text-decoration: none!important;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: purple !important;;
+    text-decoration: underline!important;
+}
+/*---  HERO ---*/
+.hero {
+    background-color: #ffd6e0;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 50px;
+    color: #c2185b;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #880e4f;
+    margin-bottom: 30px;
+}
+
+.btn {
+    background-color: #ff85a1;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+}
+/* --- SECTIONS GENERAL --- */
+section {
+    padding: 60px 40px;
+    text-align:center;
+}
+
+section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: #c2185b;
+    margin-bottom: 20px;
+}
+
+section p {
+    font-size: 16px;
+    color: #343333;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+/* This turns the links into pretty pink buttons */
+.btn-buy, .btn-tutorial {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #b64d81; 
+    color: white !important;
+    text-decoration: none !important;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: 0.3s ease;
+    border: none;
+    margin-top: 10px;
+}
+
+/* This makes them change color when you hover over them */
+.btn-buy:hover, .btn-tutorial:hover {
+    background-color: #b02a6b;
+    transform: scale(1.05); /* Makes it slightly bigger */
+}
+
+/* Centers everything inside your cards */
+.card {
+    text-align: center;
+    border: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* Adds that soft shadow from your screenshot */
+    border-radius: 15px;
+    padding: 20px;
+}
+/* FORM */
+.customize form , .order-form form{
+    background-color: white;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(234, 74, 111, 0.3);
+    text-align: left;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 16px 0;
+    border: 2px solid #ffd6e0;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    outline:none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #ff85a1;
+}
+
+button[type="submit"] {
+    background-color: #ff85a1;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+}
+#cart-btn {
+    color: white !important;
+    font-weight: bold;
+    text-decoration: none;
+    margin-left: 15px;
+}
+
+#cart-count {
+    background-color: white;
+    color: #d63384;
+    padding: 0px 6px;
+    border-radius: 50%;
+    font-size: 14px;
+}
+
+/* -- CARDS --*/
+.cards-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.card {
+    background-color: white;
+    border-radius: 15px;
+    padding: 30px;
+    width: 280px;
+    box-shadow: 0 4px 15px rgba(255, 133, 161, 0.3);
+    text-align: center;
+    
+}
+/* CARD IMAGE*/
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+.card h3 {
+    color: #c2185b;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+.card img{
+    size: 10px;
+
+}
+
+.card p {
+    color: #2d2c2c;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.price {
+    color: #ca8092;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+.row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.card {
+    height: 100%; /* Forces all cards in the row to be equal height */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Keeps the title at top and button at bottom */
+}
+/* ---FOOTER ---*/
+footer {
+    background-color: #ff85a1;
+    color: white;
+    text-align: center;
+    padding: 40px;
+}
+
+footer h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    font-size: 14px;
+    margin: 8px 0;
+    color: white !important;
+    text-align: center;  
+}
+/*  RESPONSIVE — MOBILE */
+@media (max-width: 768px) {
+
+    /* Navbar — upar neeche ho jaye */
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    /* Hero text chota ho jaye */
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    /* Cards neeche neeche ho jayein */
+    .cards-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 90%;
+    }
+
+    /* Form full width */
+    .customize form, .order-form form {
+        padding: 20px;
+    }
+
+}
+/* Jab mobile screen ho (max-width: 768px) */
+@media (max-width: 768px) {
+    .navbar-nav {
+        display: none; /* Pehle links ko chhupa do */
+    }
+    
+    /* Jab hum chahein ke links dikhein (e.g. click par) 
+       Ya phir simple hack: links ko stack kar do */
+    .navbar {
+        flex-direction: column; 
+        text-align: center;
+    }
+
+    .nav-item {
+        margin: 5px 0; /* Links ke beech thora gap */
+    }
+}
+/* Button styling - consistent size */
+.btn-buy {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 30px;
+    background-color: #d63384;
+    color: white;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    width: 100%;           /* Full width of container */
+    max-width: 280px;      /* Maximum width */
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.btn-buy:hover {
+    background-color: #b52a6f;
+}
+
+/* Card styling */
+.card {
+    border-radius: 15px;
+    border: none;
+    
+}
+
+/* HR styling */
+hr {
+    margin: 20px 0;
+}
+
+/* --- CUSTOMIZE FORM FIXES --- */
+.customize form {
+    background-color: white;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(234, 74, 111, 0.3);
+    text-align: left;
+}
+
+.customize form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #333;
+}
+
+.customize form .checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.customize form .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 400;
+}
+
+.customize form .checkbox-label input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+
+.customize form p {
+    font-weight: 600;
+    color: #c2185b;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+/* --- CART QUANTITY BADGE --- */
+.bg-pink {
+    background-color: #ff85a1 !important;
+    color: white;
+    font-size: 14px;
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.cart-item {
+    padding: 10px;
+    border-bottom: 1px solid #ffd6e0;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.item-name {
+    font-weight: 500;
+    color: #333;
+    flex: 1;
+}
+
+.item-price {
+    font-weight: 700;
+    color: #c2185b;
+    min-width: 80px;
+    text-align: right;
+}
+
+.btn-remove {
+    background: none;
+    border: none;
+    color: #ff85a1;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0 5px;
+    transition: color 0.3s;
+}
+
+.btn-remove:hover {
+    color: #c2185b;
+}
